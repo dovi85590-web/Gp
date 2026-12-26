@@ -1,0 +1,338 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50s me 5 Amazing Facts — 9:16 Motion Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=Noto+Sans+Devanagari:wght@600;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0F172A;
+      --bg-mid: #1E293B;
+      --cyan: #00F5FF;
+      --amber: #FFB703;
+      --coral: #FF4D6D;
+      --emerald: #10B981;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #1E293B 0%, #090E1A 100%);
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .stage-wrapper {
+      position: relative;
+      height: min(74vh, 680px);
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--bg-deep);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.78), 0 0 0 2px rgba(0, 245, 255, 0.24), 0 0 42px rgba(0, 245, 255, 0.14);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12% 6% 18%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      will-change: transform, opacity;
+      transform: translateX(105%) scale(0.95);
+      opacity: 0;
+    }
+
+    .scene-1 { background: radial-gradient(circle at 50% 35%, #162447 0%, #0F172A 60%, #060913 100%); z-index: 2; }
+    .scene-2 { background: radial-gradient(circle at 50% 42%, #33240E 0%, #171923 55%, #0B0F1A 100%); z-index: 3; }
+    .scene-3 { background: radial-gradient(circle at 50% 40%, #0E3440 0%, #0F172A 60%, #06131A 100%); z-index: 4; }
+    .scene-4 { background: radial-gradient(circle at 50% 35%, #2A1E3E 0%, #0F172A 62%, #070B14 100%); z-index: 5; }
+    .scene-5 { background: radial-gradient(circle at 50% 42%, #0F2E28 0%, #0F172A 60%, #071110 100%); z-index: 6; }
+
+    .scene.exit-left { transform: translateX(-105%) scale(0.95); opacity: 0; }
+    .scene.active { transform: translateX(0%) scale(1); opacity: 1; }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .streak {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 245, 255, 0.8) 50%, transparent 100%);
+      transform: translateX(120%) skewX(-18deg);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .streak.fire { animation: whipStreak 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes whipStreak {
+      0% { transform: translateX(120%) skewX(-18deg); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+    }
+
+    .badge {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: clamp(0.75rem, 2.2vh, 1rem);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    .badge-cyan { background: rgba(0, 245, 255, 0.18); border: 2px solid var(--cyan); color: var(--cyan); box-shadow: 0 0 24px rgba(0, 245, 255, 0.45); }
+    .badge-amber { background: rgba(255, 183, 3, 0.2); border: 2px solid var(--amber); color: var(--amber); box-shadow: 0 0 24px rgba(255, 183, 3, 0.45); }
+    .badge-coral { background: rgba(255, 77, 109, 0.2); border: 2px solid var(--coral); color: var(--coral); box-shadow: 0 0 24px rgba(255, 77, 109, 0.45); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.2); border: 2px solid var(--emerald); color: var(--emerald); box-shadow: 0 0 24px rgba(16, 185, 129, 0.45); }
+
+    .badge-spark {
+      background: linear-gradient(135deg, #FFB703, #FB8500);
+      color: #0F172A;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: clamp(0.65rem, 1.65vh, 0.85rem);
+      box-shadow: 0 0 24px rgba(255, 183, 3, 0.7);
+      animation: floatGentle 2.2s ease-in-out infinite;
+    }
+
+    .pop-in { animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes popIn { 0% { transform: scale(0.35) translateY(16px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+
+    .subtitle {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.84rem, 2.05vh, 1.05rem);
+      line-height: 1.55;
+      text-align: center;
+      color: #F1F5F9;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .text-reveal { animation: textReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes textReveal { to { opacity: 1; transform: translateY(0); } }
+
+    .subtitle .word { display: inline-block; margin-right: 0.22em; padding: 0 3px; border-radius: 6px; transition: all 0.12s ease; }
+    .subtitle .word.active-word { color: #0F172A; background: #00F5FF; font-weight: 900; transform: scale(1.06); }
+    .scene-2 .subtitle .word.active-word { background: #FFB703; }
+    .scene-3 .subtitle .word.active-word { background: #FF4D6D; color: #fff; }
+    .scene-5 .subtitle .word.active-word { background: #10B981; }
+
+    .particle-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle var(--dur, 2.4s) ease-in-out infinite alternate; }
+    .dust { position: absolute; background: radial-gradient(circle, #FFD166 0%, transparent 70%); border-radius: 50%; animation: driftUp var(--dur, 4s) linear infinite; }
+    .bubble { position: absolute; border: 1.5px solid rgba(0, 245, 255, 0.55); background: rgba(0, 245, 255, 0.12); border-radius: 50%; animation: driftUp var(--dur, 4s) ease-in-out infinite; }
+    .float-slow { animation: floatGentle 3s ease-in-out infinite; }
+    .heart-pulse { animation: heartBeat 0.9s ease-in-out infinite; }
+    .bolt-flash { animation: boltFlash 1.4s ease-in-out infinite; }
+
+    @keyframes twinkle { from { opacity: 0.2; transform: scale(0.7); } to { opacity: 1; transform: scale(1.25); } }
+    @keyframes driftUp { 0% { transform: translateY(0) scale(0.8); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.8; } 100% { transform: translateY(-170px) scale(1.2); opacity: 0; } }
+    @keyframes floatGentle { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+    @keyframes boltFlash { 0%, 70%, 100% { opacity: 0.8; filter: drop-shadow(0 0 10px #00F5FF); } 78%, 85% { opacity: 1; filter: drop-shadow(0 0 26px #FFB703); } }
+
+    .explosion-ring { position: absolute; border-radius: 50%; border: 3px solid var(--cyan); opacity: 0; transform: scale(0.2); }
+    .stage-playing .explosion-ring-1 { animation: ringPulse 2.4s ease-out infinite; }
+    .stage-playing .explosion-ring-2 { border-color: var(--amber); animation: ringPulse 2.4s ease-out 0.6s infinite; }
+    .stage-playing .explosion-ring-3 { border-color: var(--emerald); animation: ringPulse 2.4s ease-out 1.2s infinite; }
+    @keyframes ringPulse { 0% { transform: scale(0.25); opacity: 0.95; } 100% { transform: scale(1.85); opacity: 0; } }
+
+    .progress-track { position: relative; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; cursor: pointer; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00F5FF, #FFB703, #FF4D6D, #38BDF8, #10B981); border-radius: 999px; transition: width 0.05s linear; }
+    .scene-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(15, 23, 42, 0.85); pointer-events: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Audio Element for Your Uploaded Voiceover -->
+  <audio id="voAudio" preload="auto"></audio>
+
+  <!-- 9:16 Vertical Stage -->
+  <main id="stage" class="stage-wrapper">
+    <div id="streak" class="streak"></div>
+
+    <div class="absolute top-3 left-4 right-4 z-30 flex items-center justify-between text-[11px] font-bold tracking-wider text-slate-300">
+      <span class="px-2.5 py-1 rounded-full bg-slate-900/75 border border-cyan-400/35 text-cyan-300">9:16 • 1080×1920</span>
+      <span id="timeOverlay" class="px-2.5 py-1 rounded-full bg-slate-900/75 border border-white/15 tabular-nums">0.0s / 50.0s</span>
+    </div>
+
+    <!-- SCENE 1: Space Silence -->
+    <section id="scene1" class="scene scene-1 active">
+      <div class="grid-overlay"></div>
+      <div id="starField" class="particle-layer"></div>
+      <div class="relative z-10 mt-6"><div id="badge1" class="badge badge-cyan pop-in">⚡ FACT #1</div></div>
+      <div class="relative z-10 flex items-center justify-center w-full my-auto" style="height: 44%;">
+        <div class="explosion-ring explosion-ring-1 w-44 h-44"></div>
+        <div class="explosion-ring explosion-ring-2 w-44 h-44"></div>
+        <div class="explosion-ring explosion-ring-3 w-44 h-44"></div>
+        <div class="relative z-10 float-slow flex flex-col items-center">
+          <svg width="160" height="182" viewBox="0 0 180 200" fill="none">
+            <rect x="44" y="92" width="92" height="68" rx="18" fill="#1E293B" stroke="#00F5FF" stroke-width="3" />
+            <rect x="56" y="102" width="68" height="74" rx="22" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" />
+            <circle cx="90" cy="64" r="42" fill="#F8FAFC" stroke="#00F5FF" stroke-width="4" />
+            <ellipse cx="90" cy="64" rx="30" ry="22" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+            <circle cx="80" cy="64" r="4.5" fill="#fff" />
+            <circle cx="100" cy="64" r="4.5" fill="#fff" />
+            <circle cx="90" cy="76" r="4" stroke="#00F5FF" stroke-width="2" fill="none" />
+            <path d="M58 118 Q26 106 38 68 Q41 60 49 62" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" fill="none" />
+            <circle cx="49" cy="62" r="9" fill="#FFB703" />
+            <path d="M122 118 Q154 106 142 68 Q139 60 131 62" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" fill="none" />
+            <circle cx="131" cy="62" r="9" fill="#FFB703" />
+          </svg>
+          <div class="mt-1 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 text-xs font-extrabold">🔇 ZERO SOUND (सन्नाटा)</div>
+        </div>
+      </div>
+      <div class="relative z-10 w-full"><p id="sub1" class="subtitle text-reveal"></p></div>
+    </section>
+
+    <!-- SCENE 2: Honey -->
+    <section id="scene2" class="scene scene-2">
+      <div id="dustField" class="particle-layer"></div>
+      <div class="relative z-10 mt-6"><div id="badge2" class="badge badge-amber">✨ FACT #2</div></div>
+      <div class="relative z-10 flex items-center justify-center w-full my-auto" style="height: 46%;">
+        <svg class="absolute bottom-2 w-72 h-48 opacity-50" viewBox="0 0 300 200" fill="none">
+          <polygon points="150,18 28,188 272,188" fill="#3B2A14" stroke="#FFB703" stroke-width="2" />
+          <polygon points="150,18 150,188 272,188" fill="#24190B" />
+        </svg>
+        <div class="relative z-10 float-slow flex flex-col items-center">
+          <div class="badge-spark mb-2">✨ 3,000 YEARS FRESH</div>
+          <svg width="142" height="160" viewBox="0 0 150 170" fill="none">
+            <rect x="40" y="16" width="70" height="22" rx="8" fill="#92400E" stroke="#FDE68A" stroke-width="3" />
+            <path d="M36 46 H114 Q128 60 128 96 Q128 148 102 154 H48 Q22 148 22 96 Q22 60 36 46 Z" fill="#FFB703" stroke="#FEF08A" stroke-width="3.5" />
+            <rect x="46" y="92" width="58" height="36" rx="8" fill="#0F172A" stroke="#FFB703" stroke-width="2" />
+            <text x="75" y="114" text-anchor="middle" fill="#FFB703" font-size="11" font-weight="900">HONEY</text>
+          </svg>
+        </div>
+      </div>
+      <div class="relative z-10 w-full"><p id="sub2" class="subtitle"></p></div>
+    </section>
+
+    <!-- SCENE 3: Octopus -->
+    <section id="scene3" class="scene scene-3">
+      <div id="bubbleField" class="particle-layer"></div>
+      <div class="relative z-10 mt-6"><div id="badge3" class="badge badge-coral">🐙 FACT #3</div></div>
+      <div class="relative z-10 flex flex-col items-center justify-center w-full my-auto" style="height: 46%;">
+        <div class="relative float-slow flex flex-col items-center">
+          <svg width="168" height="168" viewBox="0 0 180 180" fill="none">
+            <path d="M52 108 Q30 138 44 162" stroke="#FF4D6D" stroke-width="11" stroke-linecap="round" />
+            <path d="M72 114 Q60 148 76 168" stroke="#FB7185" stroke-width="11" stroke-linecap="round" />
+            <path d="M108 114 Q120 148 104 168" stroke="#FB7185" stroke-width="11" stroke-linecap="round" />
+            <path d="M128 108 Q150 138 136 162" stroke="#FF4D6D" stroke-width="11" stroke-linecap="round" />
+            <ellipse cx="90" cy="76" rx="46" ry="48" fill="#1E293B" stroke="#00F5FF" stroke-width="3.5" />
+            <circle cx="72" cy="84" r="6" fill="#00F5FF" />
+            <circle cx="108" cy="84" r="6" fill="#00F5FF" />
+            <g class="heart-pulse" style="transform-origin: 90px 58px;"><path d="M90 66 C82 58 76 52 82 46 C86 43 90 48 90 48 C90 48 94 43 98 46 C104 52 98 58 90 66 Z" fill="#FF4D6D" /></g>
+            <g class="heart-pulse" style="animation-delay:0.25s;transform-origin:66px 66px;"><path d="M66 72 C60 66 56 62 60 58 C63 55 66 59 66 59 C66 59 69 55 72 58 C76 62 72 66 66 72 Z" fill="#00F5FF" /></g>
+            <g class="heart-pulse" style="animation-delay:0.45s;transform-origin:114px 66px;"><path d="M114 72 C108 66 104 62 108 58 C111 55 114 59 114 59 C114 59 117 55 120 58 C124 62 120 66 114 72 Z" fill="#00F5FF" /></g>
+          </svg>
+          <div class="mt-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-200 text-xs font-extrabold">❤️ 3 HEARTS • 🧠 9 BRAINS</div>
+        </div>
+      </div>
+      <div class="relative z-10 w-full"><p id="sub3" class="subtitle"></p></div>
+    </section>
+
+    <!-- SCENE 4: Lightning -->
+    <section id="scene4" class="scene scene-4">
+      <div class="grid-overlay"></div>
+      <div class="relative z-10 mt-6"><div id="badge4" class="badge badge-cyan">⚡ FACT #4</div></div>
+      <div class="relative z-10 flex flex-col items-center justify-center w-full my-auto" style="height: 46%;">
+        <div class="badge-spark mb-3">🔥 5X HOTTER THAN SUN</div>
+        <div class="flex items-center justify-center gap-6">
+          <svg width="86" height="86" viewBox="0 0 100 100" fill="none" class="float-slow">
+            <circle cx="50" cy="50" r="26" fill="#FFB703" />
+            <circle cx="50" cy="50" r="38" stroke="#FDE68A" stroke-width="4" stroke-dasharray="8 8" />
+          </svg>
+          <span class="text-xl font-black text-cyan-300">VS</span>
+          <svg width="84" height="128" viewBox="0 0 90 140" fill="none" class="bolt-flash">
+            <path d="M52 6 L10 78 H44 L34 134 L82 58 H48 L52 6 Z" fill="#00F5FF" stroke="#FFB703" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+      <div class="relative z-10 w-full"><p id="sub4" class="subtitle"></p></div>
+    </section>
+
+    <!-- SCENE 5: Brain -->
+    <section id="scene5" class="scene scene-5">
+      <div class="grid-overlay"></div>
+      <div class="relative z-10 mt-6"><div id="badge5" class="badge badge-emerald">🧠 FACT #5</div></div>
+      <div class="relative z-10 flex flex-col items-center justify-center w-full my-auto" style="height: 46%;">
+        <div class="relative float-slow flex flex-col items-center">
+          <div class="mb-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-extrabold">💡 ~20 WATTS POWER</div>
+          <svg width="166" height="160" viewBox="0 0 180 170" fill="none">
+            <circle cx="90" cy="50" r="30" fill="#FFB703" fill-opacity="0.28" stroke="#FFB703" stroke-width="3" />
+            <path d="M80 78 H100 V90 H80 Z" fill="#94A3B8" />
+            <path d="M56 122 C40 122 36 96 52 90 C54 74 74 70 86 80 C96 70 124 72 128 90 C144 96 140 122 124 122 C116 138 64 138 56 122 Z" fill="#064E3B" stroke="#10B981" stroke-width="4" />
+            <path d="M90 80 V126 M64 106 Q78 96 90 106 Q102 96 116 106" stroke="#00F5FF" stroke-width="3" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+      </div>
+      <div class="relative z-10 w-full"><p id="sub5" class="subtitle"></p></div>
+    </section>
+  </main>
+
+  <!-- Controls & Audio File Upload Panel -->
+  <section class="w-full max-w-[400px] mt-4 px-4 py-3 rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-2xl flex flex-col gap-3">
+    <div id="progressTrack" class="progress-track" title="Click to seek">
+      <div id="progressFill" class="progress-fill"></div>
+      <div class="scene-marker" style="left: 20%;"></div>
+      <div class="scene-marker" style="left: 40%;"></div>
+      <div class="scene-marker" style="left: 60%;"></div>
+      <div class="scene-marker" style="left: 80%;"></div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="playPauseBtn" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm cursor-pointer">▶ Play</button>
+        <button id="restartBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-bold text-sm cursor-pointer">↺ Restart</button>
+      </div>
+      <button id="sfxBtn" class="px-3 py-2 rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/40 font-bold text-xs cursor-pointer">🔊 SFX: ON</button>
+    </div>
+
+    <!-- Video Download / Export Controls -->
+    <div class="p-2.5 rounded-xl bg-gradient-to-r from-cyan-950/70 to-emerald-950/70 border border-cyan-500/35 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <button id="downloadVideoBtn" class="flex-1 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg">⬇ Download Video (1080×1920)</button>
+        <button id="stopRecordBtn" class="hidden px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs cursor-pointer">⏹ Stop &amp; Download Early</button>
+      </div>
+      <div id="recordStatusWrap" class="hidden flex items-center justify-between text-[11px] font-bold text-cyan-200">
+        <span id="recordStatusText" class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          Recording: 0.0s / 50.0s
+        </span>
+        <span id="recordPct" class="tabular-nums text-emerald-300">0%</span>
+      </div>
+      <div id="recordBarTrack" class="hidden w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+        <div id="recordBarFill" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-1
